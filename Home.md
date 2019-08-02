@@ -123,6 +123,12 @@ But with application ,it will be having role of normal user.
 	
 	Admin user has more privileges and can view /pause /resume scans of all users.
 
+## Running Dictator_service : ##
+
+	To get started with Dictator service :
+
+	Issue following command :python manage.py runserver 8002 #8002 as the web service /API consumer expects the service to be served on port 8002
+
 # Manual Installation #
        Pull the code For PTO as follows :
              Pull/Clone code of dictator_service  : git clone <url>
