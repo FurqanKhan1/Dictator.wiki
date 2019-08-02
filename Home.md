@@ -80,6 +80,9 @@ PTO  is a network penetration testing automation tool that automates port discov
 ## Automatic Installation ##
 
 wget https://github.com/FurqanKhan1/Dictator/blob/master/install.sh <br>
+chmod +x install.sh <br>
+./install.sh <br>
+### Kindly follow the installation process and set new mysql password when prompted ###
 
 ### Setting Database Password for Client /Web application <dictator_client>  : ###
 	Go to the path where your dictator_client would be and make sure you have current db username and password in settings.py file 
@@ -120,7 +123,7 @@ But with application ,it will be having role of normal user.
 	
 	Admin user has more privileges and can view /pause /resume scans of all users.
 
-## Manual Installation ##
+# Manual Installation #
        Pull the code For PTO as follows :
              Pull/Clone code of dictator_service  : git clone <url>
              Pull /Clone code of dictator_client  : git clone <url>
