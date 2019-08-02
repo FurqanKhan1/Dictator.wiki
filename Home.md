@@ -76,6 +76,51 @@ PTO  is a network penetration testing automation tool that automates port discov
 * 	For this tutorial we are good to use django built in server.
 
 # INSTALLATION STEPS : #
+
+## Automatic Installation ##
+
+wget https://github.com/FurqanKhan1/Dictator/blob/master/install.sh <br>
+
+### Setting Database Password for Client /Web application <dictator_client>  : ###
+	Go to the path where your dictator_client would be and make sure you have current db username and password in settings.py file 
+	</dictator_client/Dictator_client/settings.py>
+
+	Under the entry DATABASES { 
+
+		'NAME': 'dictator_client',
+        	'USER': 'sql user',
+        	'PASSWORD': 'mysql password',
+        
+				}
+## Setting Database Password for Dictator Service -Web Service : ##
+	 Open the text file at the path : cd dictator_service/Dictator_service/db_file.txt
+	 The text file would be having dummy <username:password> for your mysql database .
+	 Update the username password from root:toor_pw to <your_username>:<your_password>
+
+## Sync Web application Database tables : ##
+	cd dictator_client 
+	Then create database tables for client application by running following command :
+	python manage.py makemigrations
+	python manage.py migrate
+
+
+## Running Dictator_client : ##
+
+To get Started Create an admin /Superuser .This user will be Having Role admin at Django administration .
+But with application ,it will be having role of normal user.
+	
+	python manage.py createsuperuser
+	provide username ,password ,email etc.
+	Finally run the web application by using the command 
+	python manage.py runserver 8000
+	Then browse to http://127.0.0.1:8000/admin 
+
+	Add users to user table and and same user would be added to profile table where you can go and change the user role 
+	By default the role would be "user" with normal privileges and other role would be "admin" with admin privileges.
+	
+	Admin user has more privileges and can view /pause /resume scans of all users.
+
+## Manual Installation ##
        Pull the code For PTO as follows :
              Pull/Clone code of dictator_service  : git clone <url>
              Pull /Clone code of dictator_client  : git clone <url>
